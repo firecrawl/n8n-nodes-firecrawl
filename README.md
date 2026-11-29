@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use **[Firecrawl](https://firecrawl.dev)** in your n8n workflows.
 
-> 🔥 Turn entire websites into LLM-ready markdown or structured data. Scrape, crawl and extract with a single API.
+Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one account and one key, and it works in the tools you already use. This node brings Firecrawl into your n8n workflows.
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/reference/license/) workflow automation platform.
 
@@ -81,7 +81,7 @@ The **Firecrawl** node supports the following operations:
 
 ## AI Agent Tool Usage
 
-This node can be used as a tool with n8n's AI Agent node, allowing AI agents to scrape, crawl, and extract data from websites dynamically.
+This node can be used as a tool with n8n's AI Agent node, allowing AI agents to search, scrape, crawl and map websites as they work.
 
 ### Requirements
 
