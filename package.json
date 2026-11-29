@@ -1,6 +1,6 @@
 {
   "name": "@mendable/n8n-nodes-firecrawl",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Firecrawl nodes for n8n. Search, scrape, crawl and map the web in your workflows, with AI Agent tool support.",
   "keywords": [
     "n8n-community-node-package"
