@@ -916,9 +916,12 @@ export function createScrapeOptionsProperty(
 	batchMode: boolean = false,
 	resourceName: string = 'Scraping',
 ): INodeProperties {
-	const rawScrapeOptions = `={{Object.fromEntries(Object.entries($value.options || {}).filter(([k]) => !${JSON.stringify(
+	// `storeInCache` is only sent when explicitly disabled: it defaults to true
+	// in the API, and some deployments (e.g. self-hosted) reject the key
+	// outright, which broke every request with Scrape Options enabled (#59).
+	const rawScrapeOptions = `={{Object.fromEntries(Object.entries($value.options || {}).filter(([k, v]) => !${JSON.stringify(
 		SELF_ROUTED_SCRAPE_OPTIONS,
-	)}.includes(k)))}}`;
+	)}.includes(k) && !(k === 'storeInCache' && v !== false)))}}`;
 	const scrapeOptionsBody = useNestedScrapeOptions
 		? { scrapeOptions: rawScrapeOptions }
 		: rawScrapeOptions;
