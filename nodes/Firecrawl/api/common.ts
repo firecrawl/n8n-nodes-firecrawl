@@ -40,6 +40,19 @@ function looksLikeUrl(str: string): boolean {
 }
 
 /**
+ * Splits a comma-separated list of URLs, keeping commas that belong to a URL
+ * After "https://host/", a comma only ends the URL when whitespace or another http(s) URL follows it
+ * @param text - The comma-separated text to split
+ * @returns The separated values
+ */
+function splitOnCommas(text: string): string[] {
+	return text
+		.split(/,(?=\s|https?:\/\/|$)/)
+		.map((part) => part.trim())
+		.flatMap((part) => (/^https?:\/\/[^/?#,]+[/?#]/.test(part) ? [part] : part.split(',')));
+}
+
+/**
  * Extracts URLs from various input formats
  * Handles: JSON arrays, newline-separated, comma-separated, space-separated, and single URLs
  * URLs without a protocol (e.g., "example.com") will have https:// prepended
@@ -69,17 +82,12 @@ export function extractUrls(val: unknown): string[] {
 
 		// Check for newlines (most common for pasted lists)
 		if (trimmed.includes('\n')) {
-			return trimmed
-				.split('\n')
-				.map((u) => u.trim())
-				.filter(looksLikeUrl)
-				.map(normalizeUrl);
+			return trimmed.split('\n').flatMap(extractUrls);
 		}
 
 		// Check for comma separation
 		if (trimmed.includes(',')) {
-			return trimmed
-				.split(',')
+			return splitOnCommas(trimmed)
 				.map((u) => u.trim())
 				.filter(looksLikeUrl)
 				.map(normalizeUrl);
