@@ -86,7 +86,7 @@ This node can be used as a tool with n8n's AI Agent node, allowing AI agents to 
 ### Requirements
 
 - **n8n version 1.79.0 or higher** is required for AI tool support
-- Set the environment variable `N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=true` to enable community nodes as AI tools
+- Community nodes can be used as AI tools by default. n8n 1.85.0 removed the `N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE` variable that earlier versions needed, so a current installation needs no setting for this
 
 ### Docker Configuration
 
@@ -95,8 +95,6 @@ version: '3'
 services:
   n8n:
     image: n8nio/n8n
-    environment:
-      - N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=true
     ports:
       - "5678:5678"
     volumes:
